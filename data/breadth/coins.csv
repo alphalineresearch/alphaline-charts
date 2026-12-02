@@ -3882,6 +3882,7 @@ id,symbol,slug,rwa
 30759,DOGINME,doginme,0
 30812,MSTETH,eigenpie-msteth,0
 30825,KARRAT,karrat,0
+30826,$MICRO,micro-gpt,0
 30843,REZ,renzo,0
 30859,HOPPY,hoppy-coin,0
 30867,WHY,why,0
@@ -4312,6 +4313,7 @@ id,symbol,slug,rwa
 38102,ARIA,aria-ai,0
 38117,SAPIEN,sapien-io,0
 38127,AKE,akedo,0
+38136,SPACE,spacecoin-org,0
 38151,YZY,yzy,0
 38159,HEMI,hemi,0
 38167,mUSD,metamask-usd,0
@@ -4399,6 +4401,7 @@ id,symbol,slug,rwa
 38942,USDsui,usdsui,0
 38947,EUSX,solstice-eusx,0
 38948,USX,solstice-usx,0
+38963,FIGHT,fight-id,0
 38967,RAVE,ravedao,0
 38978,IRYS,irys,0
 38984,GUA,superfortune,0
@@ -4502,6 +4505,7 @@ id,symbol,slug,rwa
 40793,GOOGLB,alphabet-tokenized-bstocks,1
 40794,SOXLB,semicon-bull-3x-etf-tokenized-bstocks,1
 40809,CASHCAT,cash-cat,0
+40813,SKHYB,sk-hynix-tokenized-bstocks,1
 40859,INDEX,the-index-finance,0
 40925,AI,artificial-inu-ai,0
 40938,PONS,pons,0
@@ -4532,3 +4536,4 @@ id,symbol,slug,rwa
 42525,AXIS,axis-robotics,0
 42538,RWUSD,rwusd,1
 42642,PREDICT,predict-fun,0
+42924,SHARE,sharex-new,0
