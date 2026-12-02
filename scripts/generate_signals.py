@@ -42,12 +42,12 @@ SIGNAL_THRESHOLD = 40
 # ════════════════════════════════════════════
 TREASURIES = [
     # ticker, asset, coins held, shares (basic, all classes), cash, debt, preferred, as-of / source
-    dict(t='MSTR', asset='BTC', coins=848_517,   shares=422_353_257, cash=5_280_000_000,
-         debt=6_714_000_000, pref=13_556_668_500, asof='2026-10-19 · strategy.com'),
+    dict(t='MSTR', asset='BTC', coins=852_500,   shares=429_850_017, cash=5_280_000_000,
+         debt=6_714_000_000, pref=13_556_668_500, asof='2026-11-30 · 8-K (coins, shares); capital 2026-10-19 · strategy.com'),
     dict(t='ASST', asset='BTC', coins=36_818,    shares=124_060_000, cash=366_850_000,
          debt=0, pref=1_403_017_600, asof='2026-10-16 · 8-K (SATS $700M settles 10-20: add to pref/cash)'),
-    dict(t='BMNR', asset='ETH', coins=6_041_481, shares=603_230_000, cash=852_000_000,
-         debt=0, pref=0, asof='2026-10-18 · PR (cash/securities $582M + Beast $180M + ORBS $74M + 215 BTC)'),
+    dict(t='BMNR', asset='ETH', coins=6_093_204, shares=626_451_021, cash=673_000_000,
+         debt=0, pref=0, asof='2026-11-29 · PR (cash/securities $374M + Beast $180M + ORBS $56M + other $50M + 216 BTC); shares 10-K 2026-11-04'),
     dict(t='SBET', asset='ETH', coins=893_956,   shares=217_508_000, cash=50_000_000,
          debt=0, pref=0, asof='2026-10-19 · sharplink.com dashboard'),
 ]
