@@ -2866,6 +2866,7 @@ id,symbol,slug,rwa
 5840,INX,insight-protocol,0
 5841,NEST,nest-protocol,0
 5844,CIPHC,cipher-core-token,0
+5858,QANX,qanplatform,0
 5864,YFI,yearn-finance,0
 5865,FIO,fio-protocol,0
 5866,DEXT,dextools,0
@@ -4045,7 +4046,7 @@ id,symbol,slug,rwa
 34026,AI16Z,ai16z,0
 34058,EZSOL,renzo-restaked-sol,0
 34083,ZEREBRO,zerebro,0
-34089,$RIF,rifampicin,0
+34089,RIF,rifampicin,0
 34095,XMW,morphware,0
 34103,AIXBT,aixbt,0
 34104,MORPHO,morpho,0
@@ -4196,6 +4197,7 @@ id,symbol,slug,rwa
 36538,USDN,noble-dollar,0
 36539,RIZE,rize,0
 36542,SOON,soon,0
+36552,LUSD,lusd,0
 36556,HP,hippo-protocol-ai,0
 36569,SPK,spark,0
 36576,HUMA,huma-finance,0
@@ -4365,6 +4367,7 @@ id,symbol,slug,rwa
 38515,2Z,doublezero,0
 38517,USDT0,usdt0,0
 38542,SLX,slimex,0
+38545,COINDEPO,coindepo,0
 38554,KGEN,kgen,0
 38557,4,4four,0
 38561,LYN,everlyn,0
@@ -4504,6 +4507,7 @@ id,symbol,slug,rwa
 40786,SKHYx,sk-hynix-tokenized-stock-xstock,1
 40793,GOOGLB,alphabet-tokenized-bstocks,1
 40794,SOXLB,semicon-bull-3x-etf-tokenized-bstocks,1
+40797,NBISB,nebius-tokenized-bstocks,1
 40809,CASHCAT,cash-cat,0
 40813,SKHYB,sk-hynix-tokenized-bstocks,1
 40859,INDEX,the-index-finance,0
@@ -4532,8 +4536,10 @@ id,symbol,slug,rwa
 42253,CT,concrete,0
 42290,BNCB,bnb-standard-corporation-tokenized-bstocks,1
 42310,RITUAL,ritual,0
+42347,BLKGRWon,high-growth-powered-by-blackrock-tokenized-assets-ondo,0
 42398,POD,dolphin,0
 42525,AXIS,axis-robotics,0
 42538,RWUSD,rwusd,1
 42642,PREDICT,predict-fun,0
+42688,XTEN,extended,0
 42924,SHARE,sharex-new,0
