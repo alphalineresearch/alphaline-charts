@@ -1,9 +1,20 @@
 name: Update Charts Daily
 
 on:
+  # GitHub fires scheduled runs late (often hours late at :00), so ask several times a day,
+  # off the hour. Runs are idempotent: a run with nothing new commits nothing.
+  # 00:37 UTC just after the daily close, then backups at 04:37, 09:37 and 15:37 UTC.
   schedule:
-    - cron: '0 8 * * *'
+    - cron: '37 0 * * *'
+    - cron: '37 4 * * *'
+    - cron: '37 9 * * *'
+    - cron: '37 15 * * *'
   workflow_dispatch:
+
+# never two runs at once (they would race on git push)
+concurrency:
+  group: update-charts
+  cancel-in-progress: false
 
 jobs:
   update-charts:
@@ -63,6 +74,9 @@ jobs:
       - name: Run BTC Production Cost + Risk Score Charts
         run: python scripts/generate_btc_production_cost_charts.py
 
+      - name: BTC Miner Cash Cost vs All-in Cost
+        run: python scripts/generate_btc_miner_cash_cost.py
+
       - name: Run BTC Price and Hash Rate Chart
         run: python scripts/generate_btc_price_hashrate.py
 
@@ -96,6 +110,28 @@ jobs:
       - name: BTC Max Pain for Time
         run: python scripts/generate_btc_time_pain.py
 
+      # Positioning & flows. Exchange APIs can refuse US runners: each venue is cached in
+      # data/funding and topped up when reachable, so keep the other charts going on a failure.
+      - name: BTC Perpetual Funding Rate (aggregate)
+        run: python scripts/generate_btc_funding_rate.py
+        continue-on-error: true
+
+      - name: BTC Coinbase Premium
+        run: python scripts/generate_btc_coinbase_premium.py
+        continue-on-error: true
+
+      - name: Stablecoin Supply & Net Minting
+        run: python scripts/generate_stablecoin_supply.py
+        continue-on-error: true
+
+      - name: BTC Perp Taker Flow
+        run: python scripts/generate_btc_perp_taker_flow.py
+        continue-on-error: true
+
+      - name: Stablecoin Daily Flows
+        run: python scripts/generate_stablecoin_daily_flows.py
+        continue-on-error: true
+
       - name: Generate manifest
         run: python scripts/generate_manifest.py
 
@@ -105,7 +141,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/eth_stacked_tvl.html docs/btc_rv7_rv30_proxy_signal.html docs/eth_combined_tvl.html docs/btc_price_vs_production_cost.html docs/btc_risk_score_history.html docs/btc_risk_score_recency.html docs/btc_price_hashrate.html docs/btc_signal_mstr.html docs/eth_proxy_signal.html docs/mstr_pnav_heatmap.html docs/btc_rsi_weekly.html docs/eth_rsi_weekly.html docs/btc_rsi_annual.html docs/eth_rsi_annual.html docs/eth_tvl_momentum.html docs/eth_stacked_tvl_mcap.html docs/eth_model_zscore.html docs/btc_cost_momentum.html docs/manifest.json docs/index.html docs/eth_combined_components_tvl.html docs/btc_copper_gold_bb_squeeze.html docs/crypto_breadth.html docs/treasury_credit.html docs/treasury_preferreds.html docs/btc_trend.html docs/eth_trend.html docs/btc_rsi_confluence.html docs/eth_rsi_confluence.html docs/mstr_rsi_confluence.html docs/btc_rsi_top_confluence.html docs/eth_rsi_top_confluence.html docs/mstr_rsi_top_confluence.html docs/btc_etf_flows.html docs/eth_etf_flows.html docs/btc_time_pain.html data/breadth data/eth_rwa
+          git add docs/eth_stacked_tvl.html docs/btc_rv7_rv30_proxy_signal.html docs/eth_combined_tvl.html docs/btc_price_vs_production_cost.html docs/btc_miner_cash_cost.html docs/btc_risk_score_history.html docs/btc_risk_score_recency.html docs/btc_price_hashrate.html docs/btc_signal_mstr.html docs/eth_proxy_signal.html docs/mstr_pnav_heatmap.html docs/btc_rsi_weekly.html docs/eth_rsi_weekly.html docs/btc_rsi_annual.html docs/eth_rsi_annual.html docs/eth_tvl_momentum.html docs/eth_stacked_tvl_mcap.html docs/eth_model_zscore.html docs/btc_cost_momentum.html docs/manifest.json docs/index.html docs/eth_combined_components_tvl.html docs/btc_copper_gold_bb_squeeze.html docs/crypto_breadth.html docs/treasury_credit.html docs/treasury_preferreds.html docs/btc_trend.html docs/eth_trend.html docs/btc_rsi_confluence.html docs/eth_rsi_confluence.html docs/mstr_rsi_confluence.html docs/btc_rsi_top_confluence.html docs/eth_rsi_top_confluence.html docs/mstr_rsi_top_confluence.html docs/btc_etf_flows.html docs/eth_etf_flows.html docs/btc_time_pain.html docs/btc_funding_rate.html docs/btc_coinbase_premium.html docs/stablecoin_supply.html docs/stablecoin_daily_flows.html docs/btc_perp_taker_flow.html data/breadth data/eth_rwa data/funding data/taker
           git add docs/thumbs 2>/dev/null || true
           git diff --staged --quiet || git commit -m "chore: update charts $(date -u '+%Y-%m-%d')"
           git pull --rebase

@@ -1,0 +1,33 @@
+  Fetching funding histories...
+    Binance: +1 records
+    Bybit: +0 records
+    OKX: +0 records
+    Hyperliquid: +1 records
+  Fetching BTC price...
+  Coinbase BTC-USD (6h)...
+  Binance BTC-USDT (6h)...
+  Coinbase USDT-USD (daily)...
+    2900 days, 2019-01-01 → 2026-12-09
+           signal  from  months  rho30   p30  rho90   p90 yrs_same_sign
+        perp_flow 2020+      74   0.18 0.124   0.48 0.018           6/6
+        perp_flow 2024+      35   0.29 0.086   0.46 0.151           3/3
+         perp_div 2020+      74   0.10 0.411   0.03 0.880           5/6
+         perp_div 2024+      35   0.26 0.127   0.43 0.189           3/3
+       funding_7d 2020+      74  -0.06 0.622  -0.04 0.859           6/6
+       funding_7d 2024+      35  -0.12 0.501   0.05 0.894           3/3
+     cb_premium_z 2020+      74   0.08 0.520   0.20 0.357           4/6
+     cb_premium_z 2024+      35   0.09 0.603   0.17 0.612           2/3
+stable_30d_growth 2020+      74   0.17 0.156   0.06 0.778           4/6
+stable_30d_growth 2024+      35   0.13 0.452  -0.22 0.519           1/3
+    usdc_30d_mint 2020+      74   0.19 0.097   0.14 0.509           4/6
+    usdc_30d_mint 2024+      35   0.21 0.225  -0.09 0.790           1/3
+        oi_vs_90d 2020+      73  -0.23 0.046  -0.58 0.003           5/6
+        oi_vs_90d 2024+      35  -0.12 0.490   0.48 0.133           2/3
+    price_mom_14d 2020+      74   0.06 0.610   0.38 0.068           4/6
+    price_mom_14d 2024+      35   0.11 0.528   0.21 0.537           3/3
+
+latest: {'perp_flow': -0.017, 'perp_div': 0.058, 'funding_7d': 4.11, 'cb_premium_z': -0.199, 'stable_30d_growth': -0.04, 'usdc_30d_mint': -0.006, 'oi_vs_90d': 0.131, 'price_mom_14d': -0.226}
+2020+ bull div (price down, flow strong)   days  146 episodes  35 med30  +6.4% up  64%
+2020+ bear div (price up, flow weak)       days  154 episodes  33 med30  +6.2% up  65%
+2024+ bull div (price down, flow strong)   days   24 episodes  13 med30  +6.0% up  75%
+2024+ bear div (price up, flow weak)       days   41 episodes  10 med30  -2.9% up  24%
