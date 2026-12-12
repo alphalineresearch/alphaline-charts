@@ -39,6 +39,8 @@ except AttributeError:
 OUTPUT_PATH = os.path.join('docs', 'stablecoin_daily_flows.html')
 WINDOW = 30
 ROLL   = 7       # how many of the oldest days in the window to report as "rolling off next"
+DAILY_CAP = 6.0  # $B: the daily panel is scaled to this; bigger days (UST collapse, May 12 2022: −$16B)
+                 # still draw in full but run off the panel, with a label
 
 
 def plot(d):
@@ -58,11 +60,19 @@ def plot(d):
     cd = np.c_[by_coin['usdt'], by_coin['usdc'], by_coin['other'], flow30]
     fig.add_trace(go.Bar(x=daily.index, y=daily, name='Daily net flow',
                          marker=dict(color=np.where(daily >= 0, GREEN, RED_DEEP), line_width=0),
-                         customdata=cd, showlegend=False,
+                         customdata=cd, showlegend=False, meta='nofit',
                          hovertemplate='%{x|%b %-d, %Y} · Day $%{y:+,.2f}B '
                                        '(USDT %{customdata[0]:+,.2f} · USDC %{customdata[1]:+,.2f} · '
                                        'Other %{customdata[2]:+,.2f}) · 30d $%{customdata[3]:+,.1f}B<extra></extra>'),
                   row=2, col=1)
+
+    # invisible capped copy the axis fits to, so one outlier day does not flatten the rest
+    fig.add_trace(go.Scatter(x=daily.index, y=daily.clip(-DAILY_CAP, DAILY_CAP), mode='lines',
+                             line=dict(width=0, color='rgba(0,0,0,0)'), hoverinfo='skip', showlegend=False),
+                  row=2, col=1)
+    for t, v in daily[daily.abs() > DAILY_CAP].items():
+        fig.add_annotation(x=t, y=np.sign(v) * DAILY_CAP * 0.9, xref='x2', yref='y2', text=f'{date_long(t)}: {usd_b(v)}, off scale',
+                           showarrow=False, xanchor='left', xshift=6, font=dict(size=12, color=TEXT_3))
 
     pos, neg = flow30.clip(lower=0), flow30.clip(upper=0)
     for y, c in ((pos, GREEN), (neg, RED_DEEP)):

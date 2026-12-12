@@ -53,7 +53,7 @@ ZONES = [
     ('2014-10-01', '2016-02-29'),
     ('2018-02-01', '2020-10-31'),
     ('2022-05-01', '2023-12-31'),
-    ('2025-11-15', None),
+    ('2026-02-01', None),   # after the first leg down (Oct 2025 peak → Feb 2026, −50%), like Feb 2018 / May 2022
 ]
 
 PAIN_WINDOW = 730            # days looked back
@@ -81,8 +81,9 @@ def zone_stats(px):
     rows = []
     for a, b in ZONES:
         z = px[a:b]
+        peak = px[:a].iloc[-800:].max()            # the cycle high the zone follows
         r = dict(start=z.index[0], end=z.index[-1], open=b is None, days=len(z),
-                 low=z.min(), high=z.max(), exit=z.iloc[-1])
+                 low=z.min(), high=z.max(), exit=z.iloc[-1], peak=peak, dd=z.iloc[-1] / peak - 1)
         if b is not None:
             after = px[r['end'] + pd.Timedelta(days=1):]
             fwd = px[r['end']:r['end'] + pd.Timedelta(days=365)]
@@ -125,7 +126,7 @@ def plot(px, pain, zones):
                           row=row, col=1)
         mid = z['start'] + (z['end'] - z['start']) / 2
         if z['open']:
-            text = f'<b>Day {z["days"]}</b><br>still flat'
+            text = f'<b>Day {z["days"]}</b><br>{pct(z["dd"] * 100, 0)} from peak'
         else:
             text = f'<b>{z["days"]} days</b><br>then {pct(z["fwd12"] * 100, 0)} in 12m'
         fig.add_annotation(x=mid, xref='x', yref='y domain', y=0.98, yanchor='top',
@@ -200,17 +201,30 @@ if __name__ == '__main__':
           f'ex-20 best {growth[20]:.1f}× | {in_zone}/{BEST_N} best days inside zones')
 
     cur = zones[-1]
+    now = px.iloc[-1]
+    exits = [z for z in zones if not z['open']]
+    below = [z for z in exits if z['exit'] <= now]
+    if below:
+        z = max(below, key=lambda z: z['exit'])
+        exit_txt = (f'nearest exit line ${z["exit"]:,.0f} ({z["end"].year} zone), '
+                    f'{(z["exit"] / now - 1) * -100:.0f}% below')
+    else:
+        z = min(exits, key=lambda z: z['exit'] - now)
+        exit_txt = f'below the ${z["exit"]:,.0f} exit line of the zone that ended {date_long(z["end"])}'
     sub = '  ·  '.join([
         f'<b>BTC ${px.iloc[-1]:,.0f}</b>',
         f'Time Pain {pain.iloc[-1]:.0%}',
         f'{PAIN_MA}d avg {ma.iloc[-1]:.0%}' + (' (record)' if ma.iloc[-1] >= ma.max() - 1e-9 else
                                                f' (record {ma.max():.0%}, {date_long(ma.idxmax())})'),
-        f'Day {cur["days"]} of the current flat zone',
+        f'Day {cur["days"]} of the current zone, {pct(cur["dd"] * 100, 0)} from the ${cur["peak"]:,.0f} peak',
+        exit_txt,
         date_long(px.index[-1]),
     ])
     note = (f'Time Pain = share of the past 2 years BTC spent within ±{PAIN_BAND:.0%} of today’s price (bold line: its {PAIN_MA}-day average). '
             'Shaded: the long sideways stretches after each crash; dotted lines carry each exit price '
-            'forward — BTC has rarely closed back below one. '
+            'forward — BTC has rarely closed back below one. Each zone held a final crash leg, when the index '
+            'collapses as price breaks out of its range, then rebuilds as price goes sideways at the lower level. '
+            'The index measures time spent going nowhere, not direction: its Oct 2026 record came before a crash, not a rally. '
             f'Since Sep 2014 BTC is up {growth[0]:.0f}×; miss its 10 best days and it is '
             f'{growth[10]:.0f}×, miss 20 and it is {growth[20]:.1f}×.')
 
