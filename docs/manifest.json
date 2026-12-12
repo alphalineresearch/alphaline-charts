@@ -210,7 +210,7 @@
   ],
   "signals": {
     "asOf": "2026-12-11",
-    "generated": "2026-12-12T07:55Z",
+    "generated": "2026-12-12T13:38Z",
     "items": [
       {
         "id": "btc-risk",
@@ -332,12 +332,12 @@
           "rows": [
             [
               "MSTR · BTC",
-              "1.02×",
+              "1.00×",
               null
             ],
             [
               "ASST · BTC",
-              "1.50×",
+              "1.47×",
               null
             ],
             [

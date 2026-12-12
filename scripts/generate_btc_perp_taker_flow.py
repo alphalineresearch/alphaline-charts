@@ -93,6 +93,14 @@ def perp_klines():
             x = _zip_klines(f'{base}/daily/klines/BTCUSDT/1d/BTCUSDT-1d-{d:%Y-%m-%d}.zip')
             if x is not None:
                 parts.append(_frame(x))
+    # The archive posts each day's file hours after the UTC close: fill the last few days from the
+    # live API (may be geo-blocked on US runners; then the archive alone is used).
+    try:
+        r = get_json('https://fapi.binance.com/fapi/v1/klines',
+                     params=dict(symbol='BTCUSDT', interval='1d', limit=10), tries=2, timeout=20)
+        parts.append(_frame(pd.DataFrame(r, columns=KCOLS)))
+    except Exception as e:  # noqa: BLE001
+        print(f'    live API unavailable ({type(e).__name__}); archive only')
     df = pd.concat([p for p in parts if len(p)]).drop_duplicates('date', keep='last').sort_values('date')
     df = df[df['date'] < today]                   # completed UTC days only
     os.makedirs(os.path.dirname(CACHE), exist_ok=True)
