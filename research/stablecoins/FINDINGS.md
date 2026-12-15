@@ -95,3 +95,17 @@ The big teal spike is Mar 2023 (SVB / USDC depeg, Paxos ordered to stop BUSD): U
 (+6.7% of supply) while USDC −$7.9B and BUSD −$3.6B; total −$1.3B. Money switched coins.
 The real "money coming back" signal in that cycle was the slower one: total 180d flow improving
 from Nov 2022, and USDT minting ~+1% a month from Jan 2023 while the total was still negative.
+
+## Momentum turns in supply growth (Dec 2026) — momentum.py, momentum2.py
+- State "outflows slowing" = 30d supply growth < 0 but higher than 14 days ago.
+  2020+: BTC next 60d median +12.1% (64% up) vs +1.6% (53%) when outflows are accelerating; 30d edge ~nil.
+  2024+: next 30d +8.9% (72% up), 60d +24.2% (86% up), only 8 episodes. BTC's past 30d ≈ 0 in this
+  state, so it is not just chasing a bounce.
+- Fits Feb–Mar 2026 (→ April bounce) and Aug 2026 (→ Sep/Oct bounce). Failed in Apr/Jun 2022 and Jan 2026
+  (BTC −25% to −35% after).
+- Requiring 90d growth to turn too did not filter the failures.
+- Monthly non-overlapping: 2-week change in 90d growth vs next 30d rho +0.20 (p 0.07), same after
+  controlling BTC momentum. Modest, similar to perp taker flow.
+- Dec 11 2026: 30d growth −2.6%, up from −6.2% (Nov 21) → in the "outflows slowing" state since late Nov.
+  60d/90d growth still at their lows (Dec 6). Part of the 30d improvement is the heavy Nov 10–21 redemption
+  days rolling out of the window, but the last 7 days were net minting (+$2.0B).
