@@ -4520,8 +4520,10 @@ id,symbol,slug,rwa
 40980,DOS,dappos,0
 40986,MOW,mowcat,0
 41010,POPMTx,pop-mart-international-tokenized-stock-xstock,1
+41011,KUAIx,kuaishou-technology-tokenized-stock-xstock,1
 41012,XIAOx,xiaomi-tokenized-stock-xstock,1
 41050,TCENTx,tencent-tokenized-stock-xstock,1
+41063,MEITx,meituan-tokenized-stock-xstock,1
 41861,牛来,niu-lai,0
 41876,PEARL,pearlresearch,0
 41878,CATE,catecoin-cate-meme,0
@@ -4538,6 +4540,7 @@ id,symbol,slug,rwa
 42290,BNCB,bnb-standard-corporation-tokenized-bstocks,1
 42310,RITUAL,ritual,0
 42347,BLKGRWon,high-growth-powered-by-blackrock-tokenized-assets-ondo,0
+42348,MAG7Xon,magnificent-7-and-crypto-portfolio-tokenized-assets-ondo,0
 42398,POD,dolphin,0
 42525,AXIS,axis-robotics,0
 42538,RWUSD,rwusd,1
