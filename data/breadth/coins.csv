@@ -3663,6 +3663,7 @@ id,symbol,slug,rwa
 24613,EDU,open-campus,0
 24645,FLIX,omniflix-network,0
 24647,BERA,berachain,0
+24686,IOT,helium-iot,0
 24698,HYPC,hypercycle,0
 24735,WPLS,wrapped-pulse,0
 24760,WBETH,wrapped-beacon-eth,0
@@ -4214,6 +4215,7 @@ id,symbol,slug,rwa
 36762,DUSD,standx-dusd,0
 36769,BULLA,bulla-mascot,0
 36770,AIN,infinity-ground,0
+36775,IDOL,meet48,0
 36803,LIBERTY,torch-of-liberty,0
 36804,LUR,lumera-health,0
 36828,USELESS,theuselesscoin,0
@@ -4465,6 +4467,7 @@ id,symbol,slug,rwa
 39800,OPG,opengradient,0
 39829,cirBTC,circle-wrapped-bitcoin,0
 39841,GENIUS,genius-terminal,0
+39856,NEET,notinemploymenteducationtraining,0
 39858,CWU,commonwealth,0
 39870,CHIP,usd-ai,0
 39880,ASTEROID,asteroid-shiba,0
